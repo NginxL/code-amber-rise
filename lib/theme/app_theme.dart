@@ -35,6 +35,9 @@ class AppColors {
   static const tealPale = Color(0xFFB2DFDB); // reference awake
 
   static const error = Color(0xFFFF5C5C);
+  static const errorDim = Color(0xFFFF5588);
+  static const success = Color(0xFF00FF88);
+  static const successDim = Color(0xFF00DD66);
 
   // ── Text ramp ─────────────────────────────────────────────────────────────
   // Reference uses exactly these four alphas of white (white, white_secondary,

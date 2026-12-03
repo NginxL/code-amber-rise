@@ -156,7 +156,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -203,10 +203,10 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
                           color: _showSuccess
-                              ? const Color(0xFF00FF88)
+                              ? const AppColors.success
                               : _showError
-                                  ? const Color(0xFFFF3366)
-                                  : const Color(0xFF00F5FF),
+                                  ? const AppColors.error
+                                  : const AppColors.primary,
                           width: 3,
                         ),
                       ),
@@ -235,7 +235,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                             height: 150,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: const Color(0xFF00F5FF),
+                                color: const AppColors.primary,
                                 width: 2,
                               ),
                               borderRadius: BorderRadius.circular(12),
@@ -255,13 +255,13 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                       child: Container(
                         margin: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF00FF88).withOpacity(0.3),
+                          color: const AppColors.success.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: const Center(
                           child: Icon(
                             Icons.check_circle,
-                            color: Color(0xFF00FF88),
+                            color: AppColors.success,
                             size: 100,
                           ),
                         ),
@@ -276,7 +276,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                       child: Container(
                         margin: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF3366).withOpacity(0.3),
+                          color: const AppColors.error.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: Center(
@@ -285,7 +285,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                             children: [
                               const Icon(
                                 Icons.close,
-                                color: Color(0xFFFF3366),
+                                color: AppColors.error,
                                 size: 80,
                               ),
                               const SizedBox(height: 16),
@@ -325,14 +325,14 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1A1A2E),
+                        color: const AppColors.surface,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
                         children: [
                           const Icon(
                             Icons.qr_code,
-                            color: Color(0xFF00F5FF),
+                            color: AppColors.primary,
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -369,14 +369,14 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                       IconButton(
                         onPressed: () => _controller?.toggleTorch(),
                         icon: const Icon(Icons.flashlight_on),
-                        color: const Color(0xFF00F5FF),
+                        color: const AppColors.primary,
                         iconSize: 32,
                       ),
                       const SizedBox(width: 24),
                       IconButton(
                         onPressed: () => _controller?.switchCamera(),
                         icon: const Icon(Icons.cameraswitch),
-                        color: const Color(0xFF00F5FF),
+                        color: const AppColors.primary,
                         iconSize: 32,
                       ),
                     ],

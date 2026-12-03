@@ -117,7 +117,7 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const AppColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -190,25 +190,25 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
                   icon: Icons.dark_mode,
                   label: 'Deep Sleep',
                   value: '${record.deepSleepMinutes}m',
-                  color: const Color(0xFF6366F1),
+                  color: const AppColors.surfaceHigh,
                 ),
                 _buildSummaryRow(
                   icon: Icons.waves,
                   label: 'Light Sleep',
                   value: '${record.lightSleepMinutes}m',
-                  color: const Color(0xFF00F5FF),
+                  color: const AppColors.primary,
                 ),
                 _buildSummaryRow(
                   icon: Icons.visibility,
                   label: 'REM Sleep',
                   value: '${record.remSleepMinutes}m',
-                  color: const Color(0xFFFF00FF),
+                  color: const AppColors.primary,
                 ),
                 _buildSummaryRow(
                   icon: Icons.remove_red_eye,
                   label: 'Awake Time',
                   value: '${record.awakeMinutes}m',
-                  color: const Color(0xFFFF3366),
+                  color: const AppColors.error,
                 ),
 
                 const SizedBox(height: 24),
@@ -218,8 +218,8 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00F5FF),
-                      foregroundColor: const Color(0xFF0F0F1E),
+                      backgroundColor: const AppColors.primary,
+                      foregroundColor: const AppColors.background,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
                     child: const Text(
@@ -243,7 +243,7 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
     required IconData icon,
     required String label,
     required String value,
-    Color color = const Color(0xFF00F5FF),
+    Color color = const AppColors.primary,
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -313,15 +313,15 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF6366F1),
-                      const Color(0xFF6366F1).withOpacity(0.3),
+                      const AppColors.surfaceHigh,
+                      const AppColors.surfaceHigh.withOpacity(0.3),
                       Colors.transparent,
                     ],
                     stops: const [0.3, 0.6, 1.0],
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF6366F1).withOpacity(0.4),
+                      color: const AppColors.surfaceHigh.withOpacity(0.4),
                       blurRadius: 60,
                       spreadRadius: 20,
                     ),
@@ -369,7 +369,7 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
               padding:
                   const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A2E),
+                color: const AppColors.surface,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
@@ -377,14 +377,14 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
                 children: [
                   const Icon(
                     Icons.alarm,
-                    color: Color(0xFF00F5FF),
+                    color: AppColors.primary,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Alarm at ${_formatTime(widget.alarmTime!)}',
                     style: const TextStyle(
-                      color: Color(0xFF00F5FF),
+                      color: AppColors.primary,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
@@ -411,7 +411,7 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
             child: ElevatedButton(
               onPressed: _startTracking,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6366F1),
+                backgroundColor: const AppColors.surfaceHigh,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 shape: RoundedRectangleBorder(
@@ -451,7 +451,7 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
         children: [
           Icon(
             icon,
-            color: const Color(0xFF6366F1),
+            color: const AppColors.surfaceHigh,
             size: 20,
           ),
           const SizedBox(width: 12),
@@ -485,22 +485,22 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
                   padding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6366F1).withOpacity(0.2),
+                    color: const AppColors.surfaceHigh.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: const Color(0xFF6366F1).withOpacity(0.4),
+                      color: const AppColors.surfaceHigh.withOpacity(0.4),
                     ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.auto_awesome,
-                          color: Color(0xFF6366F1), size: 16),
+                          color: AppColors.surfaceHigh, size: 16),
                       SizedBox(width: 6),
                       Text(
                         'Auto-Tracking',
                         style: TextStyle(
-                          color: Color(0xFF6366F1),
+                          color: AppColors.surfaceHigh,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
@@ -611,7 +611,7 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const AppColors.surface,
         title: const Text(
           'Wake Up?',
           style: TextStyle(color: Colors.white),
@@ -631,8 +631,8 @@ class _SleepTrackingScreenState extends State<SleepTrackingScreen>
               _stopTracking();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF00F5FF),
-              foregroundColor: const Color(0xFF0F0F1E),
+              backgroundColor: const AppColors.primary,
+              foregroundColor: const AppColors.background,
             ),
             child: const Text('Wake Up'),
           ),

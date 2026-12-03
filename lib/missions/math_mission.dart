@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import '../theme/app_theme.dart';
 
 class MathMission extends StatefulWidget {
   final int difficulty; // 1-5
@@ -150,7 +151,7 @@ class _MathMissionState extends State<MathMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -174,10 +175,10 @@ class _MathMissionState extends State<MathMission> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: _isCorrect
-                        ? [const Color(0xFF00FF88), const Color(0xFF00DD66)]
+                        ? [AppColors.success, AppColors.successDim]
                         : _showError
-                            ? [const Color(0xFFFF3366), const Color(0xFFFF5588)]
-                            : [const Color(0xFF1A1A2E), const Color(0xFF2A2A3E)],
+                            ? [AppColors.error, AppColors.errorDim]
+                            : [AppColors.surface, AppColors.surfaceHigh],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -185,9 +186,9 @@ class _MathMissionState extends State<MathMission> {
                   boxShadow: [
                     BoxShadow(
                       color: _isCorrect
-                          ? const Color(0xFF00FF88).withOpacity(0.3)
+                          ? const AppColors.success.withOpacity(0.3)
                           : _showError
-                              ? const Color(0xFFFF3366).withOpacity(0.3)
+                              ? const AppColors.error.withOpacity(0.3)
                               : Colors.transparent,
                       blurRadius: 20,
                       spreadRadius: 5,
@@ -226,7 +227,7 @@ class _MathMissionState extends State<MathMission> {
                     color: Colors.white.withOpacity(0.3),
                   ),
                   filled: true,
-                  fillColor: const Color(0xFF1A1A2E),
+                  fillColor: const AppColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -247,8 +248,8 @@ class _MathMissionState extends State<MathMission> {
                 child: ElevatedButton(
                   onPressed: _checkAnswer,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00F5FF),
-                    foregroundColor: const Color(0xFF0F0F1E),
+                    backgroundColor: const AppColors.primary,
+                    foregroundColor: const AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -268,7 +269,7 @@ class _MathMissionState extends State<MathMission> {
                 const SizedBox(height: 24),
                 const Icon(
                   Icons.check_circle,
-                  color: Color(0xFF00FF88),
+                  color: AppColors.success,
                   size: 64,
                 )
                     .animate()

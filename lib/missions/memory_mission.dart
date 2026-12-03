@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import '../theme/app_theme.dart';
 
 class MemoryMission extends StatefulWidget {
   final int difficulty; // 1-5
@@ -119,7 +120,7 @@ class _MemoryMissionState extends State<MemoryMission> {
     int crossAxisCount = _cards.length <= 8 ? 2 : (_cards.length <= 12 ? 3 : 4);
     
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -169,8 +170,8 @@ class _MemoryMissionState extends State<MemoryMission> {
                   backgroundColor: Colors.white.withOpacity(0.1),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     Color.lerp(
-                      const Color(0xFFFF00FF),
-                      const Color(0xFF00FF88),
+                      const AppColors.primary,
+                      const AppColors.success,
                       _matchesFound / _totalPairs,
                     )!,
                   ),
@@ -204,7 +205,7 @@ class _MemoryMissionState extends State<MemoryMission> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A2E),
+        color: const AppColors.surface,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -212,7 +213,7 @@ class _MemoryMissionState extends State<MemoryMission> {
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xFF00F5FF),
+              color: AppColors.primary,
               fontSize: 24,
               fontWeight: FontWeight.bold,
             ),
@@ -239,10 +240,10 @@ class _MemoryMissionState extends State<MemoryMission> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: card.isMatched
-                ? [const Color(0xFF00FF88), const Color(0xFF00DD66)]
+                ? [AppColors.success, AppColors.successDim]
                 : card.isFlipped
-                    ? [const Color(0xFF00F5FF), const Color(0xFF0088FF)]
-                    : [const Color(0xFF2A2A4E), const Color(0xFF1E1E3E)],
+                    ? [AppColors.primary, AppColors.secondary]
+                    : [AppColors.surfaceHigh, AppColors.surface],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -251,8 +252,8 @@ class _MemoryMissionState extends State<MemoryMission> {
             if (card.isFlipped || card.isMatched)
               BoxShadow(
                 color: card.isMatched
-                    ? const Color(0xFF00FF88).withOpacity(0.3)
-                    : const Color(0xFF00F5FF).withOpacity(0.3),
+                    ? const AppColors.success.withOpacity(0.3)
+                    : const AppColors.primary.withOpacity(0.3),
                 blurRadius: 12,
                 spreadRadius: 2,
               ),

@@ -113,7 +113,7 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('✅ Alarm dismissed! Stay awake...'),
-          backgroundColor: Color(0xFF00FF88),
+          backgroundColor: AppColors.success,
         ),
       );
       
@@ -182,7 +182,7 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
   
   Widget _buildMissionIntro() {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -197,8 +197,8 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00F5FF),
-                      const Color(0xFFFF00FF),
+                      const AppColors.primary,
+                      const AppColors.primary,
                     ],
                   ),
                 ),
@@ -228,7 +228,7 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
               Text(
                 _missionType.displayName,
                 style: const TextStyle(
-                  color: Color(0xFF00F5FF),
+                  color: AppColors.primary,
                   fontSize: 24,
                   fontWeight: FontWeight.w600,
                 ),
@@ -271,8 +271,8 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
                     });
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00F5FF),
-                    foregroundColor: const Color(0xFF0F0F1E),
+                    backgroundColor: const AppColors.primary,
+                    foregroundColor: const AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

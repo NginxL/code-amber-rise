@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-
+import '../theme/app_theme.dart';
 class TypingMission extends StatefulWidget {
   final int difficulty; // 1-5
   final VoidCallback onComplete;
@@ -163,7 +163,7 @@ class _TypingMissionState extends State<TypingMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -202,10 +202,10 @@ class _TypingMissionState extends State<TypingMission> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: _showSuccess
-                        ? [const Color(0xFF00FF88), const Color(0xFF00DD66)]
+                        ? [AppColors.success, AppColors.successDim]
                         : _showError
-                            ? [const Color(0xFFFF3366), const Color(0xFFFF5588)]
-                            : [const Color(0xFF1A1A2E), const Color(0xFF2A2A3E)],
+                            ? [AppColors.error, AppColors.errorDim]
+                            : [AppColors.surface, AppColors.surfaceHigh],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -213,9 +213,9 @@ class _TypingMissionState extends State<TypingMission> {
                   boxShadow: [
                     BoxShadow(
                       color: _showSuccess
-                          ? const Color(0xFF00FF88).withOpacity(0.3)
+                          ? const AppColors.success.withOpacity(0.3)
                           : _showError
-                              ? const Color(0xFFFF3366).withOpacity(0.3)
+                              ? const AppColors.error.withOpacity(0.3)
                               : Colors.transparent,
                       blurRadius: 20,
                       spreadRadius: 5,
@@ -265,8 +265,8 @@ class _TypingMissionState extends State<TypingMission> {
                     '${(_typingAccuracy * 100).toInt()}%',
                     style: TextStyle(
                       color: Color.lerp(
-                        const Color(0xFFFF3366),
-                        const Color(0xFF00FF88),
+                        const AppColors.error,
+                        const AppColors.success,
                         _typingAccuracy,
                       ),
                       fontSize: 16,
@@ -293,7 +293,7 @@ class _TypingMissionState extends State<TypingMission> {
                     color: Colors.white.withOpacity(0.3),
                   ),
                   filled: true,
-                  fillColor: const Color(0xFF1A1A2E),
+                  fillColor: const AppColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -315,8 +315,8 @@ class _TypingMissionState extends State<TypingMission> {
                 child: ElevatedButton(
                   onPressed: _checkInput,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00F5FF),
-                    foregroundColor: const Color(0xFF0F0F1E),
+                    backgroundColor: const AppColors.primary,
+                    foregroundColor: const AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -336,7 +336,7 @@ class _TypingMissionState extends State<TypingMission> {
                 const SizedBox(height: 24),
                 const Icon(
                   Icons.check_circle,
-                  color: Color(0xFF00FF88),
+                  color: AppColors.success,
                   size: 64,
                 )
                     .animate()

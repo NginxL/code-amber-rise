@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class WalkingMission extends StatefulWidget {
@@ -88,7 +89,7 @@ class _WalkingMissionState extends State<WalkingMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -131,10 +132,10 @@ class _WalkingMissionState extends State<WalkingMission> {
                     height: 280,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFF1A1A2E),
+                      color: const AppColors.surface,
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF00FF88).withOpacity(_progress * 0.3),
+                          color: const AppColors.success.withOpacity(_progress * 0.3),
                           blurRadius: 40,
                           spreadRadius: 10,
                         ),
@@ -152,8 +153,8 @@ class _WalkingMissionState extends State<WalkingMission> {
                       backgroundColor: Colors.white.withOpacity(0.1),
                       valueColor: AlwaysStoppedAnimation<Color>(
                         Color.lerp(
-                          const Color(0xFFFF00FF),
-                          const Color(0xFF00FF88),
+                          const AppColors.primary,
+                          const AppColors.success,
                           _progress,
                         )!,
                       ),
@@ -166,7 +167,7 @@ class _WalkingMissionState extends State<WalkingMission> {
                     children: [
                       const Icon(
                         Icons.directions_walk,
-                        color: Color(0xFF00F5FF),
+                        color: AppColors.primary,
                         size: 48,
                       ),
                       const SizedBox(height: 8),
@@ -199,8 +200,8 @@ class _WalkingMissionState extends State<WalkingMission> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00FF88).withOpacity(0.2),
-                      const Color(0xFF00F5FF).withOpacity(0.2),
+                      AppColors.success.withOpacity(0.2),
+                      AppColors.primary.withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
@@ -253,8 +254,8 @@ class _WalkingMissionState extends State<WalkingMission> {
                   backgroundColor: Colors.white.withOpacity(0.1),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     Color.lerp(
-                      const Color(0xFFFF00FF),
-                      const Color(0xFF00FF88),
+                      const AppColors.primary,
+                      const AppColors.success,
                       _progress,
                     )!,
                   ),

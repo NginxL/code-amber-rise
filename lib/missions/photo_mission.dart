@@ -116,7 +116,7 @@ class _PhotoMissionState extends State<PhotoMission> {
     }
     
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -151,8 +151,8 @@ class _PhotoMissionState extends State<PhotoMission> {
                       backgroundColor: Colors.white.withOpacity(0.1),
                       valueColor: AlwaysStoppedAnimation<Color>(
                         Color.lerp(
-                          const Color(0xFFFF00FF),
-                          const Color(0xFF00FF88),
+                          const AppColors.primary,
+                          const AppColors.success,
                           _photosTaken / _photosRequired,
                         )!,
                       ),
@@ -173,8 +173,8 @@ class _PhotoMissionState extends State<PhotoMission> {
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
                         color: _showSuccess
-                            ? const Color(0xFF00FF88)
-                            : const Color(0xFF00F5FF),
+                            ? const AppColors.success
+                            : const AppColors.primary,
                         width: 3,
                       ),
                     ),
@@ -190,13 +190,13 @@ class _PhotoMissionState extends State<PhotoMission> {
                       child: Container(
                         margin: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF00FF88).withOpacity(0.3),
+                          color: const AppColors.success.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: const Center(
                           child: Icon(
                             Icons.check_circle,
-                            color: Color(0xFF00FF88),
+                            color: AppColors.success,
                             size: 100,
                           ),
                         ),
@@ -219,7 +219,7 @@ class _PhotoMissionState extends State<PhotoMission> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: const Color(0xFF00F5FF),
+                      color: const AppColors.primary,
                       width: 4,
                     ),
                   ),
@@ -228,8 +228,8 @@ class _PhotoMissionState extends State<PhotoMission> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: _isTakingPhoto
-                          ? const Color(0xFFFF00FF)
-                          : const Color(0xFF00F5FF),
+                          ? const AppColors.primary
+                          : const AppColors.primary,
                     ),
                     child: _isTakingPhoto
                         ? const Padding(
@@ -241,7 +241,7 @@ class _PhotoMissionState extends State<PhotoMission> {
                           )
                         : const Icon(
                             Icons.camera_alt,
-                            color: Color(0xFF0F0F1E),
+                            color: AppColors.background,
                             size: 36,
                           ),
                   ),
@@ -262,13 +262,13 @@ class _PhotoMissionState extends State<PhotoMission> {
   
   Widget _buildLoadingState() {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const CircularProgressIndicator(
-              color: Color(0xFF00F5FF),
+              color: AppColors.primary,
             ),
             const SizedBox(height: 24),
             Text(
@@ -286,14 +286,14 @@ class _PhotoMissionState extends State<PhotoMission> {
   
   Widget _buildErrorState() {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: const AppColors.background,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(
               Icons.error_outline,
-              color: Color(0xFFFF3366),
+              color: AppColors.error,
               size: 80,
             ),
             const SizedBox(height: 24),
@@ -312,8 +312,8 @@ class _PhotoMissionState extends State<PhotoMission> {
                 widget.onComplete();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00F5FF),
-                foregroundColor: const Color(0xFF0F0F1E),
+                backgroundColor: const AppColors.primary,
+                foregroundColor: const AppColors.background,
               ),
               child: const Text('Skip Mission'),
             ),
