@@ -26,7 +26,9 @@ class MainActivity : FlutterActivity() {
                     val difficulty = call.argument<Int>("difficulty")
                     val gentleEnabled = call.argument<Boolean>("gentleEnabled") ?: false
                     val gentleDurationMs = call.argument<Int>("gentleDurationMs") ?: 0
-                    
+                    val smartAlarmEnabled = call.argument<Boolean>("smartAlarmEnabled") ?: false
+                    val smartAlarmWindowMinutes = call.argument<Int>("smartAlarmWindowMinutes") ?: 0
+
                     if (alarmId != null && triggerTime != null && missionType != null && difficulty != null) {
                         AlarmScheduler.scheduleAlarm(
                             context = applicationContext,
@@ -35,7 +37,9 @@ class MainActivity : FlutterActivity() {
                             missionType = missionType,
                             difficulty = difficulty,
                             gentleEnabled = gentleEnabled,
-                            gentleDurationMs = gentleDurationMs
+                            gentleDurationMs = gentleDurationMs,
+                            smartAlarmEnabled = smartAlarmEnabled,
+                            smartAlarmWindowMinutes = smartAlarmWindowMinutes
                         )
                         result.success(true)
                     } else {

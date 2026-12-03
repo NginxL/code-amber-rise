@@ -74,6 +74,12 @@
             android:name=".AlarmReceiver"
             android:enabled="true"
             android:exported="false" />
+
+        <!-- Opens the smart-alarm window and starts the tracking service -->
+        <receiver
+            android:name=".SleepTrackingReceiver"
+            android:enabled="true"
+            android:exported="false" />
         
         <!-- Boot Receiver - Re-schedule alarms after reboot -->
         <receiver

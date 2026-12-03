@@ -39,6 +39,8 @@ class AlarmService {
         'difficulty': alarm.missionDifficulty,
         'gentleEnabled': alarm.gentleWakeEnabled,
         'gentleDurationMs': alarm.gentleWakeDurationSeconds * 1000,
+        'smartAlarmEnabled': alarm.smartAlarmEnabled,
+        'smartAlarmWindowMinutes': alarm.smartAlarmWindowMinutes,
       });
       
       print('✅ Alarm ${alarm.id} scheduled for ${alarm.timeString}');

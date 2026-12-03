@@ -87,7 +87,9 @@ object AlarmScheduler {
         missionType: String,
         difficulty: Int,
         gentleEnabled: Boolean = false,
-        gentleDurationMs: Int = 0
+        gentleDurationMs: Int = 0,
+        smartAlarmEnabled: Boolean = false,
+        smartAlarmWindowMinutes: Int = 0
     ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         
@@ -126,6 +128,74 @@ object AlarmScheduler {
         alarmManager.setAlarmClock(alarmClockInfo, pendingIntent)
         
         Log.d(TAG, "Alarm #$alarmId scheduled for ${java.util.Date(triggerTime)}")
+
+        // A smart alarm needs the accelerometer running before the alarm is
+        // due, so schedule a second alarm that opens the wake-up window.
+        if (smartAlarmEnabled && smartAlarmWindowMinutes > 0) {
+            scheduleTrackingStart(
+                context = context,
+                alarmId = alarmId,
+                triggerTime = triggerTime,
+                missionType = missionType,
+                difficulty = difficulty,
+                windowMinutes = smartAlarmWindowMinutes
+            )
+        } else {
+            cancelTrackingStart(context, alarmId)
+        }
+    }
+
+    /**
+     * Start SleepTrackingService when [triggerTime]'s smart-alarm window opens.
+     *
+     * Uses an ordinary (non-clock) alarm: missing the exact second is fine here,
+     * and it must not occupy a setAlarmClock slot.
+     */
+    fun scheduleTrackingStart(
+        context: Context,
+        alarmId: Int,
+        triggerTime: Long,
+        missionType: String,
+        difficulty: Int,
+        windowMinutes: Int
+    ) {
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val earliestFireTime = triggerTime - windowMinutes * 60_000L
+
+        val intent = Intent(context, SleepTrackingReceiver::class.java).apply {
+            putExtra(SleepTrackingReceiver.EXTRA_ALARM_ID, alarmId)
+            putExtra(SleepTrackingReceiver.EXTRA_TRIGGER_TIME, triggerTime)
+            putExtra(SleepTrackingReceiver.EXTRA_EARLIEST_FIRE_TIME, earliestFireTime)
+            putExtra(SleepTrackingReceiver.EXTRA_MISSION_TYPE, missionType)
+            putExtra(SleepTrackingReceiver.EXTRA_DIFFICULTY, difficulty)
+        }
+
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            alarmId + SleepTrackingReceiver.REQUEST_CODE_OFFSET,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, earliestFireTime, pendingIntent)
+
+        Log.d(TAG, "Smart-alarm tracking for #$alarmId starts at ${java.util.Date(earliestFireTime)}")
+    }
+
+    /** Cancel the tracking-start alarm scheduled by [scheduleTrackingStart]. */
+    fun cancelTrackingStart(context: Context, alarmId: Int) {
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+
+        val intent = Intent(context, SleepTrackingReceiver::class.java)
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            alarmId + SleepTrackingReceiver.REQUEST_CODE_OFFSET,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        alarmManager.cancel(pendingIntent)
+        pendingIntent.cancel()
     }
     
     /**
@@ -144,7 +214,11 @@ object AlarmScheduler {
         
         alarmManager.cancel(pendingIntent)
         pendingIntent.cancel()
-        
+
+        // The tracking-start alarm is a separate PendingIntent; leaving it
+        // behind would start the sensor service for a cancelled alarm.
+        cancelTrackingStart(context, alarmId)
+
         Log.d(TAG, "Alarm #$alarmId cancelled")
     }
     
