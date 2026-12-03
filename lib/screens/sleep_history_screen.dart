@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:isar/isar.dart';
+
 import '../models/sleep_record.dart';
+import '../theme/app_theme.dart';
+import '../widgets/sleep_history_card.dart';
 
 class SleepHistoryScreen extends StatefulWidget {
-  final Isar isar;
-  
   const SleepHistoryScreen({
     Key? key,
     required this.isar,
   }) : super(key: key);
+
+  final Isar isar;
 
   @override
   State<SleepHistoryScreen> createState() => _SleepHistoryScreenState();
@@ -18,52 +20,47 @@ class SleepHistoryScreen extends StatefulWidget {
 class _SleepHistoryScreenState extends State<SleepHistoryScreen> {
   List<SleepRecord> _records = [];
   bool _isLoading = true;
-  
-  // Stats
+
   int _avgQuality = 0;
   int _avgDuration = 0;
   int _weeklyAvgQuality = 0;
-  
+
+  /// Index of the expanded card in `_records`, or null when all are collapsed.
+  int? _expandedIndex;
+
   @override
   void initState() {
     super.initState();
     _loadRecords();
   }
-  
+
   Future<void> _loadRecords() async {
     final records = await widget.isar.sleepRecords
         .where()
         .sortByBedTimeDesc()
         .findAll();
-    
-    // Calculate averages
+
     if (records.isNotEmpty) {
       int totalQuality = 0;
       int totalDuration = 0;
-      
       for (final record in records) {
         totalQuality += record.sleepQuality;
         totalDuration += record.totalSleepMinutes;
       }
-      
       _avgQuality = totalQuality ~/ records.length;
       _avgDuration = totalDuration ~/ records.length;
-      
-      // Weekly average
+
       final weekAgo = DateTime.now().subtract(const Duration(days: 7));
-      final weeklyRecords = records.where(
-        (r) => r.bedTime.isAfter(weekAgo)
-      ).toList();
-      
-      if (weeklyRecords.isNotEmpty) {
-        int weeklyTotal = 0;
-        for (final r in weeklyRecords) {
+      final weekly = records.where((r) => r.bedTime.isAfter(weekAgo)).toList();
+      if (weekly.isNotEmpty) {
+        var weeklyTotal = 0;
+        for (final r in weekly) {
           weeklyTotal += r.sleepQuality;
         }
-        _weeklyAvgQuality = weeklyTotal ~/ weeklyRecords.length;
+        _weeklyAvgQuality = weeklyTotal ~/ weekly.length;
       }
     }
-    
+
     setState(() {
       _records = records;
       _isLoading = false;
@@ -73,10 +70,8 @@ class _SleepHistoryScreenState extends State<SleepHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1E),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
         title: const Text('Sleep History'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -86,372 +81,246 @@ class _SleepHistoryScreenState extends State<SleepHistoryScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _records.isEmpty
-              ? _buildEmptyState()
+              ? const _EmptyState()
               : _buildContent(),
     );
   }
-  
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.bedtime_outlined,
-            size: 80,
-            color: Colors.white.withOpacity(0.2),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            'No sleep records yet',
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.6),
-              fontSize: 18,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Start tracking your sleep\nto see your history',
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.4),
-              fontSize: 14,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-  
+
   Widget _buildContent() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Stats cards
           _buildStatsRow(),
-          
           const SizedBox(height: 24),
-          
-          // Weekly chart
           _buildWeeklyChart(),
-          
           const SizedBox(height: 24),
-          
-          // Recent records
-          const Text(
-            'Recent Sleep',
+          Text(
+            'RECENT SLEEP',
             style: TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.1,
+              color: AppColors.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 16),
-          
-          ...List.generate(
-            _records.length.clamp(0, 30),
-            (index) => _buildRecordCard(_records[index], index),
-          ),
+          const SizedBox(height: 12),
+          for (var i = 0; i < _records.length && i < 30; i++)
+            SleepHistoryCard(
+              key: ValueKey(_records[i].id),
+              record: _records[i],
+              expanded: _expandedIndex == i,
+              onToggle: () => setState(
+                () => _expandedIndex = _expandedIndex == i ? null : i,
+              ),
+            ),
         ],
       ),
     );
   }
-  
+
   Widget _buildStatsRow() {
     return Row(
       children: [
         Expanded(
-          child: _buildStatCard(
-            'Avg Quality',
-            '$_avgQuality%',
-            Icons.star,
-            const Color(0xFFFFD700),
+          child: _StatCard(
+            label: 'Avg Quality',
+            value: '$_avgQuality%',
+            accent: AppColors.teal,
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _buildStatCard(
-            'Avg Duration',
-            '${_avgDuration ~/ 60}h ${_avgDuration % 60}m',
-            Icons.schedule,
-            const Color(0xFF00F5FF),
+          child: _StatCard(
+            label: 'Avg Duration',
+            value: '${_avgDuration ~/ 60}h ${_avgDuration % 60}m',
+            accent: AppColors.phaseDeep,
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _buildStatCard(
-            'This Week',
-            '$_weeklyAvgQuality%',
-            Icons.trending_up,
-            const Color(0xFF10B981),
+          child: _StatCard(
+            label: 'This Week',
+            value: '$_weeklyAvgQuality%',
+            accent: AppColors.primary,
           ),
         ),
       ],
-    )
-        .animate()
-        .fadeIn(duration: 400.ms)
-        .slideY(begin: -0.2, end: 0);
+    );
   }
-  
-  Widget _buildStatCard(String label, String value, IconData icon, Color color) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1A1A2E),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-          width: 1,
+
+  Widget _buildWeeklyChart() {
+    final now = DateTime.now();
+    final weekData = <_DayQuality>[];
+
+    for (var i = 6; i >= 0; i--) {
+      final day = now.subtract(Duration(days: i));
+      final dayRecords = _records
+          .where((r) =>
+              r.bedTime.year == day.year &&
+              r.bedTime.month == day.month &&
+              r.bedTime.day == day.day)
+          .toList();
+
+      weekData.add(_DayQuality(
+        day: _dayName(day),
+        quality: dayRecords.isNotEmpty ? dayRecords.first.sleepQuality : 0,
+      ));
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Sleep Quality This Week',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              height: 150,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: weekData.map((data) {
+                  final quality = data.quality;
+                  final heightFactor = quality / 100;
+
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (quality > 0)
+                        Text(
+                          '$quality%',
+                          style: TextStyle(
+                            color: AppColors.onSurfaceVariant,
+                            fontSize: 10,
+                          ),
+                        ),
+                      const SizedBox(height: 4),
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 400),
+                        curve: Curves.easeOutCubic,
+                        width: 30,
+                        height: (120 * heightFactor).clamp(8, 120),
+                        decoration: BoxDecoration(
+                          color: quality > 0 ? AppColors.teal : AppColors.surfaceHigh,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        data.day,
+                        style: TextStyle(
+                          color: AppColors.onSurfaceVariant,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
         ),
-      ),
-      child: Column(
-        children: [
-          Icon(icon, color: color, size: 24),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: TextStyle(
-              color: color,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.6),
-              fontSize: 12,
-            ),
-          ),
-        ],
       ),
     );
   }
-  
-  Widget _buildWeeklyChart() {
-    // Get last 7 days of data
-    final now = DateTime.now();
-    final List<Map<String, dynamic>> weekData = [];
-    
-    for (int i = 6; i >= 0; i--) {
-      final day = now.subtract(Duration(days: i));
-      final dayRecords = _records.where((r) {
-        return r.bedTime.year == day.year &&
-               r.bedTime.month == day.month &&
-               r.bedTime.day == day.day;
-      }).toList();
-      
-      weekData.add({
-        'day': _getDayName(day),
-        'quality': dayRecords.isNotEmpty ? dayRecords.first.sleepQuality : 0,
-        'duration': dayRecords.isNotEmpty ? dayRecords.first.totalSleepMinutes : 0,
-      });
-    }
-    
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1A1A2E),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Sleep Quality This Week',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 24),
-          SizedBox(
-            height: 150,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: weekData.map((data) {
-                final quality = data['quality'] as int;
-                final heightFactor = quality / 100;
-                
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    if (quality > 0)
-                      Text(
-                        '$quality%',
-                        style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
-                          fontSize: 10,
-                        ),
-                      ),
-                    const SizedBox(height: 4),
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 500),
-                      width: 30,
-                      height: (120 * heightFactor).clamp(8, 120),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: quality > 0
-                              ? [
-                                  const Color(0xFF6366F1),
-                                  const Color(0xFF00F5FF),
-                                ]
-                              : [
-                                  Colors.white.withOpacity(0.1),
-                                  Colors.white.withOpacity(0.1),
-                                ],
-                        ),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      data['day'],
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                );
-              }).toList(),
-            ),
-          ),
-        ],
-      ),
-    )
-        .animate()
-        .fadeIn(delay: 200.ms, duration: 400.ms)
-        .slideY(begin: 0.2, end: 0);
-  }
-  
-  String _getDayName(DateTime date) {
+
+  static String _dayName(DateTime date) {
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return days[date.weekday - 1];
   }
-  
-  Widget _buildRecordCard(SleepRecord record, int index) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1A1A2E),
-        borderRadius: BorderRadius.circular(16),
+}
+
+class _DayQuality {
+  const _DayQuality({required this.day, required this.quality});
+
+  final String day;
+  final int quality;
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({
+    required this.label,
+    required this.value,
+    required this.accent,
+  });
+
+  final String label;
+  final String value;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: TextStyle(
+                color: accent,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.onSurfaceVariant,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
       ),
-      child: Row(
-        children: [
-          // Quality circle
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  Color(record.qualityColor).withOpacity(0.3),
-                  Colors.transparent,
-                ],
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  const _EmptyState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.bedtime_outlined,
+              size: 56,
+              color: AppColors.onSurfaceGhost,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No sleep records yet',
+              style: TextStyle(
+                color: AppColors.onSurfaceVariant,
+                fontSize: 16,
               ),
             ),
-            child: Center(
-              child: Text(
-                '${record.sleepQuality}%',
-                style: TextStyle(
-                  color: Color(record.qualityColor),
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+            const SizedBox(height: 6),
+            Text(
+              'Start tracking your sleep to see your history',
+              style: TextStyle(
+                color: AppColors.onSurfaceFaint,
+                fontSize: 12,
               ),
+              textAlign: TextAlign.center,
             ),
-          ),
-          const SizedBox(width: 16),
-          
-          // Details
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _formatDate(record.bedTime),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${_formatTime(record.bedTime)} - ${_formatTime(record.wakeTime)}',
-                  style: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          
-          // Duration
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                record.sleepDurationString,
-                style: const TextStyle(
-                  color: Color(0xFF00F5FF),
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                record.qualityRating,
-                style: TextStyle(
-                  color: Color(record.qualityColor),
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
-    )
-        .animate()
-        .fadeIn(delay: Duration(milliseconds: 100 * index), duration: 300.ms)
-        .slideX(begin: 0.1, end: 0);
-  }
-  
-  String _formatDate(DateTime date) {
-    final now = DateTime.now();
-    final yesterday = now.subtract(const Duration(days: 1));
-    
-    if (date.year == now.year &&
-        date.month == now.month &&
-        date.day == now.day) {
-      return 'Today';
-    } else if (date.year == yesterday.year &&
-               date.month == yesterday.month &&
-               date.day == yesterday.day) {
-      return 'Yesterday';
-    } else {
-      const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-      ];
-      return '${months[date.month - 1]} ${date.day}';
-    }
-  }
-  
-  String _formatTime(DateTime time) {
-    final hour = time.hour.toString().padLeft(2, '0');
-    final minute = time.minute.toString().padLeft(2, '0');
-    return '$hour:$minute';
+    );
   }
 }

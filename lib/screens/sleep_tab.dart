@@ -5,6 +5,7 @@ import '../models/sleep_record.dart';
 import '../services/sleep_tracking_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/hypnogram.dart';
+import '../widgets/phase_legend.dart';
 import 'night_clock_screen.dart';
 
 /// The Sleep tab.
@@ -206,17 +207,7 @@ class _HypnogramCard extends StatelessWidget {
             const SizedBox(height: 14),
             Hypnogram(movement: record.movementData),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                _Legend(color: AppColors.phaseAwake, label: 'Awake'),
-                const SizedBox(width: 14),
-                _Legend(color: AppColors.phaseRem, label: 'REM'),
-                const SizedBox(width: 14),
-                _Legend(color: AppColors.phaseLight, label: 'Light'),
-                const SizedBox(width: 14),
-                _Legend(color: AppColors.phaseDeep, label: 'Deep'),
-              ],
-            ),
+            const PhaseLegend(),
           ],
         ),
       ),
@@ -228,28 +219,6 @@ class _HypnogramCard extends StatelessWidget {
         '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
     return '${f(record.bedTime)} – ${f(record.wakeTime)}';
   }
-}
-
-class _Legend extends StatelessWidget {
-  const _Legend({required this.color, required this.label});
-
-  final Color color;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 5),
-          Text(label,
-              style: TextStyle(fontSize: 11, color: AppColors.onSurfaceVariant)),
-        ],
-      );
 }
 
 class _PhaseBreakdown extends StatelessWidget {
