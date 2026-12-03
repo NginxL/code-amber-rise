@@ -27,10 +27,13 @@ class _BarcodeMissionState extends State<BarcodeMission> {
   bool _showSuccess = false;
   bool _showError = false;
   bool _isRegistrationMode = false;
-  
+  int _scanCount = 0;
+  late int _requiredScans;
+
   @override
   void initState() {
     super.initState();
+    _requiredScans = widget.difficulty;
     _loadTargetBarcode();
     _initScanner();
   }
@@ -72,66 +75,77 @@ class _BarcodeMissionState extends State<BarcodeMission> {
   
   void _onBarcodeDetected(BarcodeCapture capture) {
     if (!_isScanning) return;
-    
+
     for (final barcode in capture.barcodes) {
       final code = barcode.rawValue;
       if (code == null) continue;
-      
-      setState(() {
-        _scannedBarcode = code;
-        _isScanning = false;
-      });
-      
+
       if (_isRegistrationMode) {
+        setState(() {
+          _scannedBarcode = code;
+          _isScanning = false;
+        });
         _registerBarcode(code);
-      } else {
-        _verifyBarcode(code);
+        break;
       }
-      
+
+      if (code != _targetBarcode) {
+        setState(() {
+          _scannedBarcode = code;
+          _isScanning = false;
+          _showError = true;
+        });
+
+        Future.delayed(const Duration(milliseconds: 1500), () {
+          if (!mounted) return;
+          setState(() {
+            _showError = false;
+            _scannedBarcode = null;
+            _isScanning = true;
+          });
+        });
+        break;
+      }
+
+      _scanCount++;
+      if (_scanCount >= _requiredScans) {
+        setState(() {
+          _scannedBarcode = code;
+          _isScanning = false;
+          _showSuccess = true;
+        });
+        Future.delayed(const Duration(milliseconds: 800), () {
+          if (mounted) widget.onComplete();
+        });
+      } else {
+        setState(() {
+          _scannedBarcode = code;
+        });
+        Future.delayed(const Duration(milliseconds: 600), () {
+          if (!mounted) return;
+          setState(() {
+            _scannedBarcode = null;
+            _isScanning = true;
+          });
+        });
+      }
       break;
     }
   }
   
   void _registerBarcode(String code) async {
     await _saveBarcode(code);
-    
+
     setState(() {
       _targetBarcode = code;
       _isRegistrationMode = false;
       _showSuccess = true;
     });
-    
-    // Immediately complete after registration
+
     await Future.delayed(const Duration(milliseconds: 1000));
-    widget.onComplete();
+    if (mounted) widget.onComplete();
   }
   
-  void _verifyBarcode(String code) async {
-    if (code == _targetBarcode) {
-      // Match!
-      setState(() {
-        _showSuccess = true;
-      });
-      
-      await Future.delayed(const Duration(milliseconds: 800));
-      widget.onComplete();
-    } else {
-      // Wrong barcode
-      setState(() {
-        _showError = true;
-      });
-      
-      await Future.delayed(const Duration(milliseconds: 1500));
-      
-      if (mounted) {
-        setState(() {
-          _showError = false;
-          _scannedBarcode = null;
-          _isScanning = true;
-        });
-      }
-    }
-  }
   
   @override
   void dispose() {
@@ -338,7 +352,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                   if (_targetBarcode != null && !_isRegistrationMode) ...[
                     const SizedBox(height: 12),
                     Text(
-                      'Target: ${_targetBarcode!.substring(0, _targetBarcode!.length > 20 ? 20 : _targetBarcode!.length)}...',
+                      'Difficulty ${widget.difficulty} — scans $_scanCount/$_requiredScans',
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.5),
                         fontSize: 12,
