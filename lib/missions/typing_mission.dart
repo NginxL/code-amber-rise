@@ -120,12 +120,12 @@ class _TypingMissionState extends State<TypingMission> {
       
       if (_sentencesCompleted >= _sentencesRequired) {
         // Mission complete
-        Future.delayed(const Duration(milliseconds: 800), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           widget.onComplete();
         });
       } else {
         // Next sentence
-        Future.delayed(const Duration(milliseconds: 1000), () {
+        Future.delayed(const Duration(milliseconds: 600), () {
           if (mounted) {
             setState(() {
               _showSuccess = false;

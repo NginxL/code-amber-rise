@@ -96,7 +96,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
           _showError = true;
         });
 
-        Future.delayed(const Duration(milliseconds: 1500), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           if (!mounted) return;
           setState(() {
             _showError = false;
@@ -114,7 +114,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
           _isScanning = false;
           _showSuccess = true;
         });
-        Future.delayed(const Duration(milliseconds: 800), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           if (mounted) widget.onComplete();
         });
       } else {
@@ -142,7 +142,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
       _showSuccess = true;
     });
 
-    await Future.delayed(const Duration(milliseconds: 1000));
+    await Future.delayed(const Duration(milliseconds: 500));
     if (mounted) widget.onComplete();
   }
   

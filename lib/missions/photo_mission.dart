@@ -94,7 +94,7 @@ class _PhotoMissionState extends State<PhotoMission> {
           _showSuccess = true;
         });
         
-        await Future.delayed(const Duration(milliseconds: 800));
+        await Future.delayed(const Duration(milliseconds: 600));
         widget.onComplete();
       }
     } catch (e) {

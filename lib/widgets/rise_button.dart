@@ -98,6 +98,8 @@ class _RiseButtonState extends State<RiseButton> {
     final pressed = _pressed && enabled;
 
     // Press feedback: a small scale, 100ms. Micro tier.
+    // Drops to instant when the OS reduce-motion setting is on.
+    final reduceMotion = MediaQuery.of(context).reduceMotion;
     final scale = pressed ? 0.97 : 1.0;
 
     return Semantics(
@@ -111,10 +113,10 @@ class _RiseButtonState extends State<RiseButton> {
         onTap: widget.onPressed,
         child: AnimatedScale(
           scale: scale,
-          duration: const Duration(milliseconds: 100),
+          duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 100),
           curve: Curves.easeOut,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 140),
+            duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 140),
             curve: Curves.easeOut,
             height: 52,
             padding: EdgeInsets.symmetric(

@@ -109,7 +109,7 @@ class _MathMissionState extends State<MathMission> {
     
     if (userAnswer == null) {
       setState(() => _showError = true);
-      Future.delayed(const Duration(milliseconds: 500), () {
+      Future.delayed(const Duration(milliseconds: 300), () {
         setState(() => _showError = false);
       });
       return;
@@ -123,12 +123,12 @@ class _MathMissionState extends State<MathMission> {
       
       if (_problemsSolved >= _problemsRequired) {
         // Mission complete!
-        Future.delayed(const Duration(milliseconds: 800), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           widget.onComplete();
         });
       } else {
         // Next problem
-        Future.delayed(const Duration(milliseconds: 1000), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           setState(() {
             _isCorrect = false;
             _answerController.clear();
@@ -141,7 +141,7 @@ class _MathMissionState extends State<MathMission> {
       setState(() => _showError = true);
       _answerController.clear();
       
-      Future.delayed(const Duration(milliseconds: 500), () {
+      Future.delayed(const Duration(milliseconds: 300), () {
         setState(() => _showError = false);
       });
     }

@@ -78,7 +78,7 @@ class _MemoryMissionState extends State<MemoryMission> {
   }
   
   void _checkMatch() async {
-    await Future.delayed(const Duration(milliseconds: 800));
+    await Future.delayed(const Duration(milliseconds: 500));
     
     if (!mounted) return;
     
@@ -95,7 +95,7 @@ class _MemoryMissionState extends State<MemoryMission> {
       
       // Check if game complete
       if (_matchesFound == _totalPairs) {
-        await Future.delayed(const Duration(milliseconds: 500));
+        await Future.delayed(const Duration(milliseconds: 300));
         widget.onComplete();
       }
     } else {
