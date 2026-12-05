@@ -54,6 +54,7 @@ class _NightClockScreenState extends State<NightClockScreen>
     _stateSub?.cancel();
     _tick?.cancel();
     _sample?.cancel();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
