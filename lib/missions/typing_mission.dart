@@ -163,7 +163,7 @@ class _TypingMissionState extends State<TypingMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -213,9 +213,9 @@ class _TypingMissionState extends State<TypingMission> {
                   boxShadow: [
                     BoxShadow(
                       color: _showSuccess
-                          ? const AppColors.success.withOpacity(0.3)
+                          ? AppColors.success.withOpacity(0.3)
                           : _showError
-                              ? const AppColors.error.withOpacity(0.3)
+                              ? AppColors.error.withOpacity(0.3)
                               : Colors.transparent,
                       blurRadius: 20,
                       spreadRadius: 5,
@@ -265,8 +265,8 @@ class _TypingMissionState extends State<TypingMission> {
                     '${(_typingAccuracy * 100).toInt()}%',
                     style: TextStyle(
                       color: Color.lerp(
-                        const AppColors.error,
-                        const AppColors.success,
+                        AppColors.error,
+                        AppColors.success,
                         _typingAccuracy,
                       ),
                       fontSize: 16,
@@ -293,7 +293,7 @@ class _TypingMissionState extends State<TypingMission> {
                     color: Colors.white.withOpacity(0.3),
                   ),
                   filled: true,
-                  fillColor: const AppColors.surface,
+                  fillColor: AppColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -315,8 +315,8 @@ class _TypingMissionState extends State<TypingMission> {
                 child: ElevatedButton(
                   onPressed: _checkInput,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const AppColors.primary,
-                    foregroundColor: const AppColors.background,
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

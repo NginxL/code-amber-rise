@@ -151,7 +151,7 @@ class _MathMissionState extends State<MathMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -186,9 +186,9 @@ class _MathMissionState extends State<MathMission> {
                   boxShadow: [
                     BoxShadow(
                       color: _isCorrect
-                          ? const AppColors.success.withOpacity(0.3)
+                          ? AppColors.success.withOpacity(0.3)
                           : _showError
-                              ? const AppColors.error.withOpacity(0.3)
+                              ? AppColors.error.withOpacity(0.3)
                               : Colors.transparent,
                       blurRadius: 20,
                       spreadRadius: 5,
@@ -227,7 +227,7 @@ class _MathMissionState extends State<MathMission> {
                     color: Colors.white.withOpacity(0.3),
                   ),
                   filled: true,
-                  fillColor: const AppColors.surface,
+                  fillColor: AppColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -248,8 +248,8 @@ class _MathMissionState extends State<MathMission> {
                 child: ElevatedButton(
                   onPressed: _checkAnswer,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const AppColors.primary,
-                    foregroundColor: const AppColors.background,
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

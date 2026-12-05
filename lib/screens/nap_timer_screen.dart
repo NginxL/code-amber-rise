@@ -5,6 +5,7 @@ import '../models/alarm.dart';
 import '../models/alarm_stats.dart';
 import '../services/alarm_service.dart';
 
+import '../theme/app_theme.dart';
 /// Nap Timer Screen - PREMIUM FEATURE (FREE!)
 class NapTimerScreen extends StatefulWidget {
   final Isar isar;
@@ -24,7 +25,7 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -73,12 +74,12 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
         shape: BoxShape.circle,
         gradient: RadialGradient(
           colors: [
-            const AppColors.surfaceHigh.withValues(alpha: 0.3),
+            AppColors.surfaceHigh.withValues(alpha: 0.3),
             Colors.transparent,
           ],
         ),
         border: Border.all(
-          color: const AppColors.surfaceHigh.withValues(alpha: 0.5),
+          color: AppColors.surfaceHigh.withValues(alpha: 0.5),
           width: 3,
         ),
       ),
@@ -142,12 +143,12 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   color: isSelected 
-                      ? const AppColors.surfaceHigh
-                      : const AppColors.surface,
+                      ? AppColors.surfaceHigh
+                      : AppColors.surface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isSelected 
-                        ? const AppColors.surfaceHigh
+                        ? AppColors.surfaceHigh
                         : Colors.white.withValues(alpha: 0.1),
                   ),
                 ),
@@ -165,7 +166,7 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
                       style: TextStyle(
                         color: isSelected 
                             ? Colors.white.withValues(alpha: 0.8)
-                            : const AppColors.primary,
+                            : AppColors.primary,
                         fontSize: 12,
                       ),
                     ),
@@ -207,10 +208,10 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
         const SizedBox(height: 12),
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
-            activeTrackColor: const AppColors.surfaceHigh,
+            activeTrackColor: AppColors.surfaceHigh,
             inactiveTrackColor: Colors.white.withValues(alpha: 0.1),
-            thumbColor: const AppColors.primary,
-            overlayColor: const AppColors.primary.withValues(alpha: 0.2),
+            thumbColor: AppColors.primary,
+            overlayColor: AppColors.primary.withValues(alpha: 0.2),
           ),
           child: Slider(
             value: _selectedMinutes.toDouble(),
@@ -268,12 +269,12 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: isSelected 
-                        ? const AppColors.primary.withValues(alpha: 0.2)
-                        : const AppColors.surface,
+                        ? AppColors.primary.withValues(alpha: 0.2)
+                        : AppColors.surface,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSelected 
-                          ? const AppColors.primary
+                          ? AppColors.primary
                           : Colors.transparent,
                     ),
                   ),
@@ -284,7 +285,7 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
                       Text(
                         mission.displayName,
                         style: TextStyle(
-                          color: isSelected ? const AppColors.primary : Colors.white,
+                          color: isSelected ? AppColors.primary : Colors.white,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -305,7 +306,7 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
       child: ElevatedButton(
         onPressed: _startNap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const AppColors.surfaceHigh,
+          backgroundColor: AppColors.surfaceHigh,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(vertical: 18),
           shape: RoundedRectangleBorder(
@@ -334,7 +335,7 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -393,7 +394,7 @@ class _NapTimerScreenState extends State<NapTimerScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Nap alarm set for $_selectedMinutes minutes'),
-          backgroundColor: const AppColors.surfaceHigh,
+          backgroundColor: AppColors.surfaceHigh,
         ),
       );
       Navigator.pop(context);

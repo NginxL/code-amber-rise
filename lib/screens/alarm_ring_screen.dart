@@ -10,6 +10,7 @@ import '../missions/photo_mission.dart';
 import '../missions/walking_mission.dart';
 import '../missions/squat_mission.dart';
 import '../services/alarm_service.dart';
+import '../theme/app_theme.dart';
 import '../services/notification_service.dart';
 
 class AlarmRingScreen extends StatefulWidget {
@@ -182,7 +183,7 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
   
   Widget _buildMissionIntro() {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -197,8 +198,8 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      const AppColors.primary,
-                      const AppColors.primary,
+                      AppColors.primary,
+                      AppColors.primary,
                     ],
                   ),
                 ),
@@ -271,8 +272,8 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> {
                     });
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const AppColors.primary,
-                    foregroundColor: const AppColors.background,
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

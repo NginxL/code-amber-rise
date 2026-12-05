@@ -120,7 +120,7 @@ class _MemoryMissionState extends State<MemoryMission> {
     int crossAxisCount = _cards.length <= 8 ? 2 : (_cards.length <= 12 ? 3 : 4);
     
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -170,8 +170,8 @@ class _MemoryMissionState extends State<MemoryMission> {
                   backgroundColor: Colors.white.withOpacity(0.1),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     Color.lerp(
-                      const AppColors.primary,
-                      const AppColors.success,
+                      AppColors.primary,
+                      AppColors.success,
                       _matchesFound / _totalPairs,
                     )!,
                   ),
@@ -205,7 +205,7 @@ class _MemoryMissionState extends State<MemoryMission> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -242,7 +242,7 @@ class _MemoryMissionState extends State<MemoryMission> {
             colors: card.isMatched
                 ? [AppColors.success, AppColors.successDim]
                 : card.isFlipped
-                    ? [AppColors.primary, AppColors.secondary]
+                    ? [AppColors.primary, AppColors.surfaceHighest]
                     : [AppColors.surfaceHigh, AppColors.surface],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -252,8 +252,8 @@ class _MemoryMissionState extends State<MemoryMission> {
             if (card.isFlipped || card.isMatched)
               BoxShadow(
                 color: card.isMatched
-                    ? const AppColors.success.withOpacity(0.3)
-                    : const AppColors.primary.withOpacity(0.3),
+                    ? AppColors.success.withOpacity(0.3)
+                    : AppColors.primary.withOpacity(0.3),
                 blurRadius: 12,
                 spreadRadius: 2,
               ),

@@ -89,7 +89,7 @@ class _WalkingMissionState extends State<WalkingMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -132,10 +132,10 @@ class _WalkingMissionState extends State<WalkingMission> {
                     height: 280,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const AppColors.surface,
+                      color: AppColors.surface,
                       boxShadow: [
                         BoxShadow(
-                          color: const AppColors.success.withOpacity(_progress * 0.3),
+                          color: AppColors.success.withOpacity(_progress * 0.3),
                           blurRadius: 40,
                           spreadRadius: 10,
                         ),
@@ -153,8 +153,8 @@ class _WalkingMissionState extends State<WalkingMission> {
                       backgroundColor: Colors.white.withOpacity(0.1),
                       valueColor: AlwaysStoppedAnimation<Color>(
                         Color.lerp(
-                          const AppColors.primary,
-                          const AppColors.success,
+                          AppColors.primary,
+                          AppColors.success,
                           _progress,
                         )!,
                       ),
@@ -254,8 +254,8 @@ class _WalkingMissionState extends State<WalkingMission> {
                   backgroundColor: Colors.white.withOpacity(0.1),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     Color.lerp(
-                      const AppColors.primary,
-                      const AppColors.success,
+                      AppColors.primary,
+                      AppColors.success,
                       _progress,
                     )!,
                   ),

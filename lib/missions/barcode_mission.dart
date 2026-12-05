@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import '../theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
@@ -156,7 +157,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -203,10 +204,10 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
                           color: _showSuccess
-                              ? const AppColors.success
+                              ? AppColors.success
                               : _showError
-                                  ? const AppColors.error
-                                  : const AppColors.primary,
+                                  ? AppColors.error
+                                  : AppColors.primary,
                           width: 3,
                         ),
                       ),
@@ -235,7 +236,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                             height: 150,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: const AppColors.primary,
+                                color: AppColors.primary,
                                 width: 2,
                               ),
                               borderRadius: BorderRadius.circular(12),
@@ -255,7 +256,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                       child: Container(
                         margin: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const AppColors.success.withOpacity(0.3),
+                          color: AppColors.success.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: const Center(
@@ -276,7 +277,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                       child: Container(
                         margin: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const AppColors.error.withOpacity(0.3),
+                          color: AppColors.error.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: Center(
@@ -325,7 +326,7 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: const AppColors.surface,
+                        color: AppColors.surface,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -369,14 +370,14 @@ class _BarcodeMissionState extends State<BarcodeMission> {
                       IconButton(
                         onPressed: () => _controller?.toggleTorch(),
                         icon: const Icon(Icons.flashlight_on),
-                        color: const AppColors.primary,
+                        color: AppColors.primary,
                         iconSize: 32,
                       ),
                       const SizedBox(width: 24),
                       IconButton(
                         onPressed: () => _controller?.switchCamera(),
                         icon: const Icon(Icons.cameraswitch),
-                        color: const AppColors.primary,
+                        color: AppColors.primary,
                         iconSize: 32,
                       ),
                     ],

@@ -69,7 +69,7 @@ class _StatsScreenState extends State<StatsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -124,7 +124,7 @@ class _StatsScreenState extends State<StatsScreen> {
             icon: Icons.alarm,
             value: '$_totalAlarms',
             label: 'Total Alarms',
-            color: const AppColors.primary,
+            color: AppColors.primary,
           ),
         ),
         const SizedBox(width: 12),
@@ -142,7 +142,7 @@ class _StatsScreenState extends State<StatsScreen> {
             icon: Icons.local_fire_department,
             value: '$_currentStreak',
             label: 'Current Streak',
-            color: const AppColors.primary,
+            color: AppColors.primary,
           ),
         ),
       ],
@@ -158,7 +158,7 @@ class _StatsScreenState extends State<StatsScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
@@ -194,8 +194,8 @@ class _StatsScreenState extends State<StatsScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const AppColors.primary.withValues(alpha: 0.3),
-            const AppColors.surface,
+            AppColors.primary.withValues(alpha: 0.3),
+            AppColors.surface,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -209,7 +209,7 @@ class _StatsScreenState extends State<StatsScreen> {
             height: 80,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const AppColors.primary.withValues(alpha: 0.2),
+              color: AppColors.primary.withValues(alpha: 0.2),
             ),
             child: const Center(
               child: Text('🔥', style: TextStyle(fontSize: 40)),
@@ -273,7 +273,7 @@ class _StatsScreenState extends State<StatsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -345,7 +345,7 @@ class _StatsScreenState extends State<StatsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -429,7 +429,7 @@ class _StatsScreenState extends State<StatsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -454,12 +454,12 @@ class _StatsScreenState extends State<StatsScreen> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: unlocked 
-                      ? const AppColors.primary.withValues(alpha: 0.1)
+                      ? AppColors.primary.withValues(alpha: 0.1)
                       : Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: unlocked 
-                        ? const AppColors.primary.withValues(alpha: 0.3)
+                        ? AppColors.primary.withValues(alpha: 0.3)
                         : Colors.transparent,
                   ),
                 ),
@@ -503,7 +503,7 @@ class _StatsScreenState extends State<StatsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const AppColors.surface,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
